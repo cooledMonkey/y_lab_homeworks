@@ -24,6 +24,7 @@ public class AuthServiceImpl implements AuthService {
         else{
             if(optionalUser.get().getPassword().equals(password)){
                 currentUser = Optional.of(optionalUser.get());
+
             }
             else{
                 System.out.println("Неправильный пароль");
@@ -45,6 +46,7 @@ public class AuthServiceImpl implements AuthService {
         else{
             User user = new User(registrationRequest.getUsername(), registrationRequest.getPassword());
             userRepository.save(user);
+            System.out.println("Пользователь успешно зарегистрирован");
         }
     }
 }

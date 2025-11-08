@@ -11,7 +11,7 @@ public class UserRepository {
     private Map<String, User> users = new HashMap<>();
 
     public Optional<User> findByUsername(String login){
-        return Optional.of(users.get(login));
+        return Optional.ofNullable(users.get(login));
     }
 
     public void save(User user){

@@ -11,4 +11,9 @@ public class RegistrationRequest {
     public String getPassword() {
         return password;
     }
+
+    public RegistrationRequest(String username, String password) {
+        this.username = username;
+        this.password = password;
+    }
 }
