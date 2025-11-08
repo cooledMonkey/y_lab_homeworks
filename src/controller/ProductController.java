@@ -2,13 +2,19 @@ package controller;
 
 import dto.SaveProductRequest;
 import entity.Product;
+import service.AuditService;
+import service.AuthService;
 import service.ProductService;
 import service.impl.ProductServiceImpl;
 
 import java.util.List;
 
 public class ProductController {
-    private ProductService productService = new ProductServiceImpl();
+    private ProductService productService;
+
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
 
     public void findAll(){
         List<Product> products = productService.findAll();

@@ -1,20 +1,33 @@
 package service.impl;
 
 import dto.SaveProductRequest;
+import entity.ActionType;
+import entity.AuditRecord;
 import entity.Product;
 import exception.ProductNotFoundException;
 import repository.ProductRepository;
+import service.AuditService;
+import service.AuthService;
 import service.ProductService;
 import utils.ProductFilter;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
 public class ProductServiceImpl implements ProductService {
     private final ProductRepository productRepository = new ProductRepository();
+    private AuditService auditService;
+    private AuthService authService;
+
+    public ProductServiceImpl(AuditService auditService, AuthService authService) {
+        this.auditService = auditService;
+        this.authService = authService;
+    }
 
     @Override
     public List<Product> findAll(){
+        auditService.save(new AuditRecord(authService.getCurrentUser().get(), ActionType.PRODUCT_FIND_ALL));
         return productRepository.findAll().values().stream().toList();
     }
 
@@ -27,6 +40,7 @@ public class ProductServiceImpl implements ProductService {
                 .priceRange(minPrice, maxPrice)
                 .nameContains(containsName)
                 .build();
+        auditService.save(new AuditRecord(authService.getCurrentUser().get(), ActionType.FILTER_PRODUCTS));
         return productRepository.filterProducts(productFilter);
     }
 
@@ -36,6 +50,7 @@ public class ProductServiceImpl implements ProductService {
         if(optionalProduct.isEmpty()){
             System.out.println("Продукта с таким id не найдено");
         }
+        auditService.save(new AuditRecord(authService.getCurrentUser().get(), ActionType.PRODUCT_FIND_BY_ID));
         return optionalProduct.get();
     }
 
@@ -46,6 +61,7 @@ public class ProductServiceImpl implements ProductService {
         }
         else{
             productRepository.update(id, product);
+            auditService.save(new AuditRecord(authService.getCurrentUser().get(), ActionType.PRODUCT_UPDATE));
         }
 
     }
@@ -55,10 +71,12 @@ public class ProductServiceImpl implements ProductService {
         Product product = new Product(null, saveProductDto.getName(), saveProductDto.getCategory(),
                 saveProductDto.getPrice());
         productRepository.save(product);
+        auditService.save(new AuditRecord(authService.getCurrentUser().get(), ActionType.PRODUCT_ADD));
     }
 
     @Override
     public void delete(String id){
         productRepository.deleteById(id);
+        auditService.save(new AuditRecord(authService.getCurrentUser().get(), ActionType.PRODUCT_DELETE));
     }
 }

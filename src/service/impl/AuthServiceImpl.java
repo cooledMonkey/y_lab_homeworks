@@ -1,8 +1,11 @@
 package service.impl;
 
 import dto.RegistrationRequest;
+import entity.ActionType;
+import entity.AuditRecord;
 import entity.User;
 import repository.UserRepository;
+import service.AuditService;
 import service.AuthService;
 
 import java.util.Optional;
@@ -10,6 +13,11 @@ import java.util.Optional;
 public class AuthServiceImpl implements AuthService {
     private UserRepository userRepository = new UserRepository();
     private Optional<User> currentUser = Optional.empty();
+    private AuditService auditService;
+
+    public AuthServiceImpl(AuditService auditService) {
+        this.auditService = auditService;
+    }
 
     public Optional<User> getCurrentUser() {
         return currentUser;
@@ -24,7 +32,7 @@ public class AuthServiceImpl implements AuthService {
         else{
             if(optionalUser.get().getPassword().equals(password)){
                 currentUser = Optional.of(optionalUser.get());
-
+                auditService.save(new AuditRecord(getCurrentUser().get(), ActionType.LOGIN));
             }
             else{
                 System.out.println("Неправильный пароль");
@@ -34,6 +42,7 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public void signOut() {
+        auditService.save(new AuditRecord(getCurrentUser().get(), ActionType.LOGOUT));
         currentUser = Optional.empty();
     }
 
@@ -47,6 +56,7 @@ public class AuthServiceImpl implements AuthService {
             User user = new User(registrationRequest.getUsername(), registrationRequest.getPassword());
             userRepository.save(user);
             System.out.println("Пользователь успешно зарегистрирован");
+            auditService.save(new AuditRecord(user, ActionType.REGISTRATION));
         }
     }
 }
