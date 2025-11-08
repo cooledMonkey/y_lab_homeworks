@@ -1,12 +1,9 @@
 package service;
 
-import dto.SaveProductDto;
+import dto.SaveProductRequest;
 import entity.Product;
-import exception.ProductNotFoundException;
-import utils.ProductFilter;
 
 import java.util.List;
-import java.util.Optional;
 
 public interface ProductService {
     public List<Product> findAll();
@@ -17,7 +14,7 @@ public interface ProductService {
 
     public void update(String id, Product product);
 
-    public void save(SaveProductDto saveProductDto);
+    public void save(SaveProductRequest saveProductDto);
 
     public void delete(String id);
 }

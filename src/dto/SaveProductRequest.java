@@ -1,6 +1,6 @@
 package dto;
 
-public class SaveProductDto {
+public class SaveProductRequest {
     private String name;
     private String category;
     private double price;

@@ -4,15 +4,18 @@ import entity.User;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
 
 public class UserRepository {
     private Map<String, User> users = new HashMap<>();
 
-    public User findByUsername(String login){
-        return users.get(login);
+    public Optional<User> findByUsername(String login){
+        return Optional.of(users.get(login));
     }
 
     public void save(User user){
+        user.setId(UUID.randomUUID().toString());
         users.put(user.getUsername(), user);
     }
 }

@@ -1,6 +1,6 @@
 package service.impl;
 
-import dto.SaveProductDto;
+import dto.SaveProductRequest;
 import entity.Product;
 import exception.ProductNotFoundException;
 import repository.ProductRepository;
@@ -32,7 +32,7 @@ public class ProductServiceImpl implements ProductService {
     public Product findById(String id){
         Optional<Product> optionalProduct = productRepository.findById(id);
         if(optionalProduct.isEmpty()){
-            throw new ProductNotFoundException();
+            System.out.println("Продукта с таким id не найдено");
         }
         return optionalProduct.get();
     }
@@ -40,13 +40,16 @@ public class ProductServiceImpl implements ProductService {
     @Override
     public void update(String id, Product product){
         if(productRepository.findById(id).isEmpty()){
-            throw new ProductNotFoundException();
+            System.out.println("Продукта с таким id не найдено");
         }
-        productRepository.update(id, product);
+        else{
+            productRepository.update(id, product);
+        }
+
     }
 
     @Override
-    public void save(SaveProductDto saveProductDto){
+    public void save(SaveProductRequest saveProductDto){
         Product product = new Product(null, saveProductDto.getName(), saveProductDto.getCategory(),
                 saveProductDto.getPrice());
         productRepository.save(product);
