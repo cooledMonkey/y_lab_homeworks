@@ -8,7 +8,7 @@ import java.util.List;
 public interface ProductService {
     public List<Product> findAll();
 
-    public List<Product> filterProducts(String category, String containsName, Double minPrice, Double maxPrice);
+    public List<Product> filterProducts(String category, String containsName, String minPrice, String maxPrice);
 
     public Product findById(String id);
 

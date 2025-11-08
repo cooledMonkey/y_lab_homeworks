@@ -13,6 +13,12 @@ public class Product {
         this.price = price;
     }
 
+    public Product(String name, String category, double price) {
+        this.name = name;
+        this.category = category;
+        this.price = price;
+    }
+
     public String getId() {
         return id;
     }
@@ -31,5 +37,13 @@ public class Product {
 
     public void setId(String id) {
         this.id = id;
+    }
+
+    @Override
+    public String toString() {
+        return "id='" + id + '\'' +
+                ", название ='" + name + '\'' +
+                ", категория ='" + category + '\'' +
+                ", цена =" + price;
     }
 }

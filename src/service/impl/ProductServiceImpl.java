@@ -15,11 +15,13 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public List<Product> findAll(){
-        return (List<Product>) productRepository.findAll().values();
+        return productRepository.findAll().values().stream().toList();
     }
 
     @Override
-    public List<Product> filterProducts(String category, String containsName, Double minPrice, Double maxPrice){
+    public List<Product> filterProducts(String category, String containsName, String minPriceStr, String maxPriceStr){
+        Double minPrice = Double.parseDouble(minPriceStr);
+        Double maxPrice = Double.parseDouble(maxPriceStr);
         ProductFilter productFilter = new ProductFilter.Builder()
                 .category(category)
                 .priceRange(minPrice, maxPrice)

@@ -16,4 +16,10 @@ public class SaveProductRequest {
     public double getPrice() {
         return price;
     }
+
+    public SaveProductRequest(String name, String category, double price) {
+        this.name = name;
+        this.category = category;
+        this.price = price;
+    }
 }
