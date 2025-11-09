@@ -4,21 +4,19 @@ import dto.SaveProductRequest;
 import entity.ActionType;
 import entity.AuditRecord;
 import entity.Product;
-import exception.ProductNotFoundException;
 import repository.ProductRepository;
 import service.AuditService;
 import service.AuthService;
 import service.ProductService;
 import utils.ProductFilter;
 
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
 public class ProductServiceImpl implements ProductService {
     private final ProductRepository productRepository = new ProductRepository();
-    private AuditService auditService;
-    private AuthService authService;
+    private final AuditService auditService;
+    private final AuthService authService;
 
     public ProductServiceImpl(AuditService auditService, AuthService authService) {
         this.auditService = auditService;
@@ -33,8 +31,8 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public List<Product> filterProducts(String category, String containsName, String minPriceStr, String maxPriceStr){
-        Double minPrice = Double.parseDouble(minPriceStr);
-        Double maxPrice = Double.parseDouble(maxPriceStr);
+        Double minPrice = minPriceStr == null ? null : Double.parseDouble(minPriceStr);
+        Double maxPrice = maxPriceStr == null ? null : Double.parseDouble(maxPriceStr);
         ProductFilter productFilter = new ProductFilter.Builder()
                 .category(category)
                 .priceRange(minPrice, maxPrice)

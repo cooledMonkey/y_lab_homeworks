@@ -18,7 +18,7 @@ public class ProductFilter {
             return this;
         }
 
-        public Builder priceRange(double min, double max) {
+        public Builder priceRange(Double min, Double max) {
             filter.minPrice = min;
             filter.maxPrice = max;
             return this;

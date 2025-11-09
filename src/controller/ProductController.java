@@ -2,10 +2,7 @@ package controller;
 
 import dto.SaveProductRequest;
 import entity.Product;
-import service.AuditService;
-import service.AuthService;
 import service.ProductService;
-import service.impl.ProductServiceImpl;
 
 import java.util.List;
 
@@ -37,7 +34,10 @@ public class ProductController {
         productService.delete(id);
     }
 
-    public void filterProducts(String category, String containsName, String minPrice, String maxPrice){
-        productService.filterProducts(category, containsName, minPrice, maxPrice);
+    public void filterProducts(String containsName, String category, String minPrice, String maxPrice){
+        List<Product> products = productService.filterProducts(category, containsName, minPrice, maxPrice);
+        for(int i = 0; i < products.size(); i++){
+            System.out.println((i + 1) + ". " + products.get(i).toString());
+        }
     }
 }

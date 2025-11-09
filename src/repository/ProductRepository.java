@@ -38,6 +38,7 @@ public class ProductRepository {
     }
 
     public void update(String id, Product product){
+        product.setId(id);
         products.put(id, product);
     }
 
