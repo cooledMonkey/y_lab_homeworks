@@ -17,4 +17,6 @@ public interface ProductService {
     public void save(SaveProductRequest saveProductDto);
 
     public void delete(String id);
+
+    public int getProductsCount();
 }

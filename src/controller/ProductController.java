@@ -44,4 +44,8 @@ public class ProductController {
             System.out.println((i + 1) + ". " + products.get(i).toString());
         }
     }
+
+    public void getProductsCount(){
+        System.out.println(productService.getProductsCount());
+    }
 }

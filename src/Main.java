@@ -1,6 +1,7 @@
 import controller.AuditController;
 import controller.AuthController;
 import controller.ProductController;
+import exception.ProductNotFoundException;
 import service.AuditService;
 import service.AuthService;
 import service.ProductService;
@@ -8,7 +9,6 @@ import service.impl.AuditServiceImpl;
 import service.impl.AuthServiceImpl;
 import service.impl.ProductServiceImpl;
 
-import java.io.IOException;
 import java.util.Scanner;
 
 public class Main {
@@ -47,8 +47,9 @@ public class Main {
             }
             else{
                 System.out.println("Выберите действие: \nВывести все товары - 1 \nНайти товар по id - 2" +
-                        "\nДобавить товар - 3\nУдалить товар - 4\nИзменить товар - 6\nФильровать товары - 6\nАудит - 7" +
-                        "\nВыйти из аккаунта - 8\nЗакончить сессию - #");
+                        "\nДобавить товар - 3\nУдалить товар - 4\nИзменить товар - 6\nФильровать товары - 6" +
+                        "\nОбщее число товаров - 7\nАудит - 8" +
+                        "\nВыйти из аккаунта - 9\nЗакончить сессию - #");
                 currentString = sc.nextLine();
                 switch (currentString){
                     case "1": {
@@ -58,7 +59,12 @@ public class Main {
                     case "2": {
                         System.out.println("Введите id товара");
                         String id = sc.nextLine();
-                        productController.findById(id);
+                        try{
+                            productController.findById(id);
+                        }
+                        catch(ProductNotFoundException e){
+                            System.out.println("Товар с таким id не найден");
+                        }
                         break;
                     }
                     case "3": {
@@ -105,10 +111,14 @@ public class Main {
                         break;
                     }
                     case "7": {
+                        productController.getProductsCount();
+                        break;
+                    }
+                    case "8": {
                         auditController.findAll();
                         break;
                     }
-                    case "8": authController.signOut();
+                    case "9": authController.signOut();
                 }
             }
         }

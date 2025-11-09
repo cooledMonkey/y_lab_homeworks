@@ -25,7 +25,7 @@ public class ProductRepository {
     }
 
     public Optional<Product> findById(String id){
-        return Optional.of(products.get(id));
+        return Optional.ofNullable(products.get(id));
     }
 
     public void save(Product product){
@@ -44,5 +44,9 @@ public class ProductRepository {
 
     public List<Product> filterProducts(ProductFilter productFilter){
         return products.values().stream().filter(productFilter::matches).toList();
+    }
+
+    public int getProductCount(){
+        return products.size();
     }
 }
