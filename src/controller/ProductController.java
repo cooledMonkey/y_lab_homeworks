@@ -20,6 +20,10 @@ public class ProductController {
         }
     }
 
+    public void findById(String id){
+        System.out.println(productService.findById(id));
+    }
+
     public void createProduct(String name, String category, Double price){
         SaveProductRequest saveProductRequest = new SaveProductRequest(name, category, price);
         productService.save(saveProductRequest);

@@ -8,6 +8,7 @@ import service.impl.AuditServiceImpl;
 import service.impl.AuthServiceImpl;
 import service.impl.ProductServiceImpl;
 
+import java.io.IOException;
 import java.util.Scanner;
 
 public class Main {
@@ -18,12 +19,12 @@ public class Main {
     private static ProductController productController = new ProductController(productService);
     private static AuditController auditController = new AuditController(auditService);
 
-    public static void main(String[] args) {
+    public static void main(String[] args){
         Scanner sc = new Scanner(System.in);
         String currentString = "";
         while(!currentString.equals("#")){
             if(authController.getCurrentUser().isEmpty()){
-                System.out.println("Выберите действие: \nВойти - 1 \nЗарегистрироваться - 2 \n3. Закончить сессию - #");
+                System.out.println("Выберите действие: \nВойти - 1 \nЗарегистрироваться - 2 \nЗакончить сессию - #");
                 currentString = sc.nextLine();
                 switch (currentString){
                     case "1": {
@@ -45,9 +46,9 @@ public class Main {
                 }
             }
             else{
-                System.out.println("Выберите действие: \nВывести все товары - 1 \nДобавить товар - 2 " +
-                        "\nУдалить товар - 3\nИзменить товар - 4\nФильровать товары - 5\nАудит - 6 " +
-                        "\nВыйти из аккаунта - 7\nЗакончить сессию - #");
+                System.out.println("Выберите действие: \nВывести все товары - 1 \nНайти товар по id - 2" +
+                        "\nДобавить товар - 3\nУдалить товар - 4\nИзменить товар - 6\nФильровать товары - 6\nАудит - 7" +
+                        "\nВыйти из аккаунта - 8\nЗакончить сессию - #");
                 currentString = sc.nextLine();
                 switch (currentString){
                     case "1": {
@@ -55,6 +56,12 @@ public class Main {
                         break;
                     }
                     case "2": {
+                        System.out.println("Введите id товара");
+                        String id = sc.nextLine();
+                        productController.findById(id);
+                        break;
+                    }
+                    case "3": {
                         System.out.println("Введите название товара");
                         String name = sc.nextLine();
                         System.out.println("Введите категорию товара");
@@ -64,13 +71,13 @@ public class Main {
                         productController.createProduct(name, category, price);
                         break;
                     }
-                    case "3": {
+                    case "4": {
                         System.out.println("Введите id товара");
                         String id = sc.nextLine();
                         productController.deleteProduct(id);
                         break;
                     }
-                    case "4": {
+                    case "5": {
                         System.out.println("Введите id товара");
                         String id = sc.nextLine();
                         System.out.println("Введите название товара");
@@ -82,7 +89,7 @@ public class Main {
                         productController.updateProduct(id, name, category, price);
                         break;
                     }
-                    case "5": {
+                    case "6": {
                         System.out.println("если фильтр по определенному критерию не нужен введите \"-\"");
                         System.out.println("Введите название товара");
                         String name = sc.nextLine();
@@ -97,11 +104,11 @@ public class Main {
                                 priceMax.equals("-") ? null : priceMax);
                         break;
                     }
-                    case "6": {
+                    case "7": {
                         auditController.findAll();
                         break;
                     }
-                    case "7": authController.signOut();
+                    case "8": authController.signOut();
                 }
             }
         }
